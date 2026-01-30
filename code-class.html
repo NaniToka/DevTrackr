@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>DevTrackr – Code_Class</title>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="app">
+  <div class="page">
+    <div class="left-panel">
+      <h1><span>Dev</span>Trackr</h1>
+      <p>Code_Class brings your LeetCode, CodeChef, GFG, and HackerEarth progress into one portfolio view.</p>
+    </div>
+
+    <div class="right-panel">
+      <div class="top-nav">
+        <div>
+          <span class="badge">Code_Class</span>
+        </div>
+        <div>
+          <a href="dashboard.html">Logs</a>
+          <a href="github.html">GitHub</a>
+          <a href="code-class.html" class="active">Code_Class</a>
+          <a href="profile.html">Profile</a>
+          <a href="playground.html">Playground</a>
+          <a href="#" id="btn-logout">Logout</a>
+        </div>
+      </div>
+
+      <div class="card wide" id="code-class-root">
+        <h2>Code_Class portfolio</h2>
+        <p class="subtitle">Save your competitive programming handles once, then see a unified DSA portfolio and weekly
+          problem-solving summary.</p>
+
+        <!-- Username inputs -->
+        <section class="grid" id="code-class-inputs">
+          <div>
+            <h3>Platform usernames</h3>
+            <label for="cc-username-leetcode">LeetCode</label>
+            <input id="cc-username-leetcode" placeholder="leetcode handle">
+
+
+
+            <label for="cc-username-codechef">CodeChef</label>
+            <input id="cc-username-codechef" placeholder="codechef handle">
+
+            <label for="cc-username-gfg">GeeksforGeeks (gfg)</label>
+            <input id="cc-username-gfg" placeholder="gfg handle">
+
+            <label for="cc-username-hackerearth">HackerEarth</label>
+            <input id="cc-username-hackerearth" placeholder="hackerearth handle">
+
+            <div class="button-row">
+              <button id="cc-btn-save" class="btn-primary">Save usernames</button>
+              <button id="cc-btn-fetch" class="btn-secondary">Fetch profiles</button>
+              <button id="cc-btn-demo" class="btn-secondary"
+                style="background:#f59e0b; border-color:#f59e0b; color:white;">⚡ Demo Mode</button>
+            </div>
+
+            <p class="hint" id="cc-status-hint">Usernames are stored locally in your browser only.</p>
+          </div>
+
+          <!-- Weekly summary -->
+          <div>
+            <h3>This week's practice</h3>
+            <p id="cc-weekly-summary-text">Connect your handles and fetch profiles to see this week's problem counts.
+            </p>
+            <div style="height: 180px; margin-top: 8px;">
+              <canvas id="cc-weekly-chart"></canvas>
+            </div>
+            <p style="margin-top: 8px; font-size: 13px; color:#9ca3af;">
+              <span id="cc-weekly-total">Total problems this week: —</span><br>
+              <span id="cc-weekly-top-platforms">Most used platforms: —</span>
+            </p>
+          </div>
+        </section>
+
+        <!-- Per-platform portfolio dashboard -->
+        <section style="margin-top: 24px;">
+          <h3>Platform portfolio view</h3>
+          <div id="cc-platform-grid" class="grid">
+            <!-- LeetCode -->
+            <div class="cc-platform-card" data-platform="leetcode">
+              <h4 style="margin-top:0; margin-bottom:6px;">LeetCode</h4>
+              <p style="font-size:12px; color:#9ca3af; margin-top:0;">Problems, difficulties, and latest accepted
+                submission.</p>
+              <div style="display:flex; justify-content:space-between; gap:12px; align-items:center;">
+                <div>
+                  <div style="font-size:11px; color:#9ca3af;">Total solved</div>
+                  <div id="cc-lc-total" style="font-size:26px; font-weight:700;">—</div>
+                  <div id="cc-lc-ranking" style="font-size:12px; color:#9ca3af; margin-top:4px;">Rank: —</div>
+                </div>
+                <div style="width:110px; height:110px;">
+                  <canvas id="cc-lc-difficulty-chart"></canvas>
+                </div>
+              </div>
+              <div style="margin-top:8px;">
+                <div style="font-size:12px; color:#9ca3af; margin-bottom:2px;">Last solved</div>
+                <div id="cc-lc-last-problem" style="font-size:13px;">—</div>
+              </div>
+            </div>
+
+
+
+            <!-- CodeChef -->
+            <div class="cc-platform-card" data-platform="codechef">
+              <h4 style="margin-top:0; margin-bottom:6px;">CodeChef</h4>
+              <p style="font-size:12px; color:#9ca3af; margin-top:0;">Practice count and contest ratings.</p>
+              <div style="display:flex; justify-content:space-between; gap:12px; align-items:center;">
+                <div>
+                  <div style="font-size:11px; color:#9ca3af;">Problems solved</div>
+                  <div id="cc-cc-total" style="font-size:26px; font-weight:700;">—</div>
+                  <div id="cc-cc-ranking" style="font-size:12px; color:#9ca3af; margin-top:4px;">Rating: —</div>
+                </div>
+                <div style="width:110px; height:110px;">
+                  <canvas id="cc-cc-difficulty-chart"></canvas>
+                </div>
+              </div>
+              <div style="margin-top:8px;">
+                <div style="font-size:12px; color:#9ca3af; margin-bottom:2px;">Last contest / activity</div>
+                <div id="cc-cc-last-problem" style="font-size:13px;">—</div>
+              </div>
+            </div>
+
+            <!-- GeeksforGeeks -->
+            <div class="cc-platform-card" data-platform="gfg">
+              <h4 style="margin-top:0; margin-bottom:6px;">GeeksforGeeks</h4>
+              <p style="font-size:12px; color:#9ca3af; margin-top:0;">Practice problems and difficulty mix.</p>
+              <div style="display:flex; justify-content:space-between; gap:12px; align-items:center;">
+                <div>
+                  <div style="font-size:11px; color:#9ca3af;">Problems solved</div>
+                  <div id="cc-gfg-total" style="font-size:26px; font-weight:700;">—</div>
+                  <div id="cc-gfg-ranking" style="font-size:12px; color:#9ca3af; margin-top:4px;">Score: —</div>
+                </div>
+                <div style="width:110px; height:110px;">
+                  <canvas id="cc-gfg-difficulty-chart"></canvas>
+                </div>
+              </div>
+              <div style="margin-top:8px;">
+                <div style="font-size:12px; color:#9ca3af; margin-bottom:2px;">Last solved</div>
+                <div id="cc-gfg-last-problem" style="font-size:13px;">—</div>
+              </div>
+            </div>
+
+            <!-- HackerEarth -->
+            <div class="cc-platform-card" data-platform="hackerearth">
+              <h4 style="margin-top:0; margin-bottom:6px;">HackerEarth</h4>
+              <p style="font-size:12px; color:#9ca3af; margin-top:0;">Practice problems and contest rating snapshot.</p>
+              <div style="display:flex; justify-content:space-between; gap:12px; align-items:center;">
+                <div>
+                  <div style="font-size:11px; color:#9ca3af;">Problems solved</div>
+                  <div id="cc-he-total" style="font-size:26px; font-weight:700;">—</div>
+                  <div id="cc-he-ranking" style="font-size:12px; color:#9ca3af; margin-top:4px;">Rating: —</div>
+                </div>
+                <div style="width:110px; height:110px;">
+                  <canvas id="cc-he-difficulty-chart"></canvas>
+                </div>
+              </div>
+              <div style="margin-top:8px;">
+                <div style="font-size:12px; color:#9ca3af; margin-bottom:2px;">Last solved / contest</div>
+                <div id="cc-he-last-problem" style="font-size:13px;">—</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="firebase.js"></script>
+  <script src="app-code-class.js"></script>
+</body>
+
+</html>

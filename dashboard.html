@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <title>DevTrackr – Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-firestore-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body class="app">
+  <div class="page">
+    <div class="left-panel">
+      <h1><span>Dev</span>Trackr</h1>
+      <p>Daily coding log, streaks, and weekly summary – all in one bold interface that fits the screen.</p>
+    </div>
+
+    <div class="right-panel">
+      <div class="top-nav">
+        <div>
+          <span class="badge">Dashboard</span>
+        </div>
+        <div>
+          <a href="dashboard.html" class="active">Logs</a>
+          <a href="github.html">GitHub</a>
+          <a href="code-class.html">Code_Class</a>
+          <a href="profile.html">Profile</a>
+          <a href="playground.html">Playground</a>
+          <a href="#" id="btn-logout">Logout</a>
+        </div>
+      </div>
+
+      <div class="card wide">
+        <h2>Your coding week</h2>
+        <p class="subtitle">Add logs, see your streak, and read a quick summary you can use in reviews.</p>
+
+        <section class="grid">
+          <div>
+            <h3>Add Daily log</h3>
+            <label for="log-title">Title</label>
+            <input id="log-title" placeholder="Solved 3 DP problems">
+
+            <label for="log-desc">Description</label>
+            <textarea id="log-desc" placeholder="What did you try, learn, or fix today?"></textarea>
+
+            <label for="log-tag">Tag</label>
+            <select id="log-tag">
+              <option>DSA</option>
+              <option>Web</option>
+              <option>Backend</option>
+              <option>Bug Fix</option>
+            </select>
+
+            <button id="btn-add-log" class="btn-primary">Save log</button>
+          </div>
+
+
+        </section>
+
+        <h3 style="margin-top:24px;">Recent logs</h3>
+        <ul id="logs-list"></ul>
+
+
+        <h3 style="margin-top:24px;">🤖 AI Weekly Summary</h3>
+        <div style="display: flex; gap: 12px; margin-bottom: 16px;">
+          <button id="btn-generate-summary" class="btn-primary">Generate AI Summary</button>
+        </div>
+        <div style="background: #f0f9ff; border-left: 4px solid #0284c7; padding: 16px; border-radius: 6px;">
+          <pre id="summary-text"
+            style="margin: 0; white-space: pre-wrap; font-family: inherit; color: #1e40af;">Click "Generate AI Summary" to see your weekly insights powered by AI.</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="firebase.js"></script>
+  <script src="aiSummary.js"></script>
+  <script src="app-code-class.js"></script>
+  <script src="app-dashboard.js"></script>
+</body>
+
+</html>

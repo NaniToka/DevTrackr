@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>DevTrackr – Playground</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.6.1/firebase-auth-compat.js"></script>
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.23.4/full/pyodide.js"></script>
+</head>
+<body class="app">
+  <div class="page">
+    <div class="left-panel">
+      <h1><span>Dev</span>Trackr</h1>
+      <p>Quick JavaScript playground to test snippets linked to your daily logs and learning journey.</p>
+    </div>
+
+    <div class="right-panel">
+      <div class="top-nav">
+        <div><span class="badge">Code playground</span></div>
+        <div>
+          <a href="dashboard.html">Logs</a>
+          <a href="github.html">GitHub</a>
+          <a href="code-class.html">Code_Class</a>
+          <a href="profile.html">Profile</a>
+          <a href="playground.html" class="active">Playground</a>
+          <a href="#" id="btn-logout">Logout</a>
+        </div>
+      </div>
+
+      <div class="card wide">
+        <h2>Code playground</h2>
+
+        <div class="playground-toolbar">
+          <div class="playground-left">
+            <label for="code-lang">Language</label>
+            <select id="code-lang" class="select-inline">
+              <option value="javascript">JavaScript</option>
+              <option value="python">Python</option>
+            </select>
+          </div>
+          <div class="playground-right">
+            <button id="btn-run-code" class="btn-primary">Run code</button>
+          </div>
+        </div>
+
+        <label for="code-input">Code</label>
+        <textarea id="code-input" class="code-editor" rows="8"></textarea>
+
+        <label for="code-stdin">Input (one line per call to input())</label>
+        <textarea id="code-stdin" rows="2" placeholder="Enter data here, one per line&#10;Example: first line for first input()&#10;Example: second line for second input()\"></textarea>
+
+        
+
+        <h3 style="margin-top:18px;">Output</h3>
+        <pre id="code-output" class="code-output">No output</pre>
+      </div>
+    </div>
+  </div>
+
+  <script src="app-playground.js"></script>
+</body>
+</html>
